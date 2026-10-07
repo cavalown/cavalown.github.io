@@ -3,7 +3,7 @@ import ContentArticle from "@components/ContentArticle.astro";
 import { getEntryPaths } from "@data/content";
 
 export async function getStaticPaths() {
-  return getEntryPaths("projects");
+  return getEntryPaths("projects", "en");
 }
 
 const { entry } = Astro.props;

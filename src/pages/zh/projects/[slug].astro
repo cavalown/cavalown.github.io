@@ -5,7 +5,7 @@ import { getEntryPaths } from "@data/content";
 const locale = "zh";
 
 export async function getStaticPaths() {
-  return getEntryPaths("projects");
+  return getEntryPaths("projects", "zh");
 }
 
 const { entry } = Astro.props;

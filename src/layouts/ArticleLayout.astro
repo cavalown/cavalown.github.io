@@ -10,13 +10,16 @@ interface Props {
   kind: string;
   tags?: string[];
   locale?: Locale;
+  backHref?: string;
+  backLabel?: string;
 }
 
-const { title, summary, date, kind, tags = [], locale = defaultLocale } = Astro.props;
+const { title, summary, date, kind, tags = [], locale = defaultLocale, backHref, backLabel } = Astro.props;
 ---
 
 <BaseLayout title={title} description={summary} locale={locale}>
   <article class="article">
+    {backHref && backLabel && <a href={backHref} class="article__back"><span aria-hidden="true">←</span> {backLabel}</a>}
     <header class="article__header">
       <p class="eyebrow">{kind}</p>
       <h1>{title}</h1>
@@ -26,5 +29,6 @@ const { title, summary, date, kind, tags = [], locale = defaultLocale } = Astro.
     <div class="article__body">
       <slot />
     </div>
+    {backHref && backLabel && <a href={backHref} class="article__back article__back--bottom"><span aria-hidden="true">←</span> {backLabel}</a>}
   </article>
 </BaseLayout>

@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import type { Locale } from "./i18n";
 
 export type EntryCollection = "projects" | "studio" | "writing";
 
@@ -7,15 +8,20 @@ export type LocalizedEntry =
   | CollectionEntry<"studio">
   | CollectionEntry<"writing">;
 
-export async function getEntries(collection: EntryCollection) {
+export async function getEntries(collection: EntryCollection, locale?: Locale) {
   const entries = await getCollection(collection);
-  return entries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const localizedEntries = entries.filter(
+    (entry) => entry.collection !== "projects" || !locale || entry.data.locale === locale,
+  );
+  return localizedEntries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export async function getEntryPaths(collection: EntryCollection) {
-  const entries = await getCollection(collection);
+export async function getEntryPaths(collection: EntryCollection, locale?: Locale) {
+  const entries = await getEntries(collection, locale);
   return entries.map((entry) => ({
-    params: { slug: entry.slug },
+    params: {
+      slug: entry.collection === "projects" ? entry.data.projectSlug : entry.slug,
+    },
     props: { entry },
   }));
 }

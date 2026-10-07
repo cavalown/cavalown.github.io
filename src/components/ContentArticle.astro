@@ -1,6 +1,6 @@
 ---
 import { getEntryKind, type LocalizedEntry } from "@data/content";
-import { defaultLocale, type Locale } from "@data/i18n";
+import { copy, defaultLocale, type Locale, withLocale } from "@data/i18n";
 import ArticleLayout from "@layouts/ArticleLayout.astro";
 import { render } from "astro:content";
 
@@ -20,6 +20,20 @@ const { Content } = await render(entry);
   date={entry.data.date}
   kind={getEntryKind(entry)}
   tags={entry.collection === "projects" ? [entry.data.status, ...entry.data.tags] : entry.data.tags}
+  backHref={entry.collection === "projects" ? withLocale("/projects/", locale) : undefined}
+  backLabel={entry.collection === "projects" ? copy[locale].projectActions.backToProjects : undefined}
 >
+  {
+    entry.collection === "projects" && entry.data.coverImage && (
+      <img
+        src={entry.data.coverImage}
+        alt={entry.data.coverAlt ?? ""}
+        class="article__cover"
+        width="1374"
+        height="964"
+        decoding="async"
+      />
+    )
+  }
   <Content />
 </ArticleLayout>

@@ -8,14 +8,33 @@ interface Props {
   date?: Date;
   tags?: string[];
   meta?: string;
+  image?: string;
+  imageAlt?: string;
+  ctaLabel?: string;
 }
 
-const { href, title, summary, date, tags = [], meta } = Astro.props;
+const { href, title, summary, date, tags = [], meta, image, imageAlt = "", ctaLabel } = Astro.props;
 ---
 
 <article class="content-card">
-  {meta && <p class="content-card__meta">{meta}</p>}
-  <h2><a href={href}>{title}</a></h2>
-  <p>{summary}</p>
-  {(date || tags.length > 0) && <MetadataList date={date} tags={tags} />}
+  {
+    image && (
+      <a href={href} class="content-card__image-link" aria-label={title}>
+        <img
+          src={image}
+          alt={imageAlt}
+          class="content-card__image"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+    )
+  }
+  <div class="content-card__content">
+    {meta && <p class="content-card__meta">{meta}</p>}
+    <h2><a href={href}>{title}</a></h2>
+    <p>{summary}</p>
+    {(date || tags.length > 0) && <MetadataList date={date} tags={tags} />}
+    {ctaLabel && <a href={href} class="content-card__cta">{ctaLabel} <span aria-hidden="true">→</span></a>}
+  </div>
 </article>

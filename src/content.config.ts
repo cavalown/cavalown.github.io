@@ -11,6 +11,10 @@ const projects = defineCollection({
     category: z.string(),
     status: projectStatus,
     tags: z.array(z.string()).default([]),
+    locale: z.enum(["en", "zh"]),
+    projectSlug: z.string(),
+    coverImage: z.string().optional(),
+    coverAlt: z.string().optional(),
   }),
 });
 

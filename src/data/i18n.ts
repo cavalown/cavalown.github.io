@@ -36,6 +36,10 @@ export const copy = {
       studio: "Studio",
       writing: "Writing",
     },
+    projectActions: {
+      readMore: "Read more",
+      backToProjects: "Back to Projects",
+    },
     hero: {
       title: "I work for life.",
       lede: "Projects, studio notes, writings, and things I make along the way.",
@@ -53,11 +57,11 @@ export const copy = {
     },
     resume: {
       eyebrow: "Resume",
-      title: "Software engineer focused on clear product systems",
+      title: "Product-minded software engineer",
       description:
-        "Experience across frontend products, document systems, data tools, and backend services.",
+        "Full-stack products, event-driven systems, and spec-driven AI-assisted development.",
       summary:
-        "I build product-facing software with an eye for maintainable interfaces, content/document workflows, and the small systems that keep teams moving.",
+        "Product-minded software engineer with approximately five years of experience translating requirements into Angular and Vue frontends, NestJS, Node.js, and Python backends, data workflows, and Kafka-based service integrations.",
       links: [
         { label: "Email", href: "mailto:cavalown@gmail.com" },
         {
@@ -67,9 +71,9 @@ export const copy = {
         { label: "GitHub", href: "https://github.com/cavalown" },
       ],
       highlights: [
-        "Frontend product development with Angular, Angular Material, and NgRx.",
-        "Backend and service work with NestJS, Python APIs, subscription flows, and payment integrations.",
-        "Document template rendering, admin systems, data visualization, and internal tooling.",
+        "Independently delivered an internal-platform frontend with Angular, NgRx, Angular Material, and WebSocket.",
+        "Designed a SaaS subscription backend covering payments, renewals, plan changes, asynchronous activation, retries, and refunds.",
+        "Uses ChatGPT, Claude Code, Codex, and OpenSpec for specification-driven AI-assisted development.",
       ],
       sections: [
         {
@@ -79,28 +83,31 @@ export const copy = {
               title: "Software Engineer",
               meta: "TuringText · Aug 2023 - Present · Kaohsiung, Taiwan",
               items: [
-                "Built frontend product surfaces for project and task management workflows using Angular.",
-                "Developed document templates for insurance-industry workflows.",
-                "Designed subscription-system data models, product-plan management flows, and activation-service integrations.",
-                "Built backend subscription renewal services and payment flow integrations for bank card processing.",
+                "Independently built the complete frontend of an internal project management platform with Angular, NgRx, Angular Material, and WebSocket, then delivered its first version for user acceptance testing.",
+                "Converted an Excel-based workflow into a structured process covering projects, tasks, invoices, invoice PDF generation, products, pricing, permissions, and chat.",
+                "Designed and developed a SaaS subscription backend from scratch with NestJS, MongoDB, Kafka, GraphQL, and REST APIs, covering card payments, renewals, plan changes, asynchronous activation, retries, and refunds.",
+                "Designed Kafka event-driven workflows and cross-service compensation for failure scenarios across payments, subscriptions, and service activation.",
+                "Adapted data models and subscription rules as product requirements evolved, validating lifecycle, renewal, and plan-change scenarios with unit tests.",
               ],
             },
             {
               title: "Software Engineer",
               meta: "SSMOLab · Nov 2021 - Jul 2023 · Kaohsiung, Taiwan",
               items: [
-                "Worked on document rendering service APIs and document template rendering.",
-                "Implemented admin interfaces, API integrations, and official-site frontend development.",
-                "Established project codebases and explored form-to-document workflow feasibility.",
+                "Developed an admin management frontend and a backend API for workflow selection.",
+                "Independently created more than 300 JSON-driven Vue 3 templates for insurance policies, contracts, and service notifications.",
+                "Integrated a Puppeteer-based rendering API for HTML and PDF output and used Paged.js for paginated documents.",
+                "Completed a Form-to-Document proof of concept that converted web-form input into rendered PDFs and received stakeholder acceptance.",
               ],
             },
             {
               title: "Data and DevOps Engineer",
-              meta: "Location-based marketing technology company · Mar 2021 - Sep 2021 · Taipei, Taiwan",
+              meta: "絡客思行銷科技 · Mar 2021 - Sep 2021 · Taipei, Taiwan",
               items: [
-                "Maintained Python APIs and geodata comparison/query workflows.",
-                "Built location-data visualizations including heatmaps and hotspot maps.",
-                "Worked with Google Maps APIs, data crawling, reusable data matching packages, and Line Notify ad-monitoring alerts.",
+                "Developed and maintained Python APIs for mobile SDK location data and advertising-location analysis.",
+                "Built interactive heatmaps with Folium, Leaflet, OpenStreetMap, and Taiwan administrative GeoJSON.",
+                "Integrated Google Maps Geocoding API and built merchant-address crawling and matching tools.",
+                "Automated advertising monitoring with crontab and Line Notify for hourly delivery and open-count reporting.",
               ],
             },
           ],
@@ -111,19 +118,45 @@ export const copy = {
             {
               title: "Frontend",
               items: [
-                "Angular, Angular Material, NgRx, TypeScript, HTML, CSS, responsive UI implementation.",
+                "Angular, NgRx, Angular Material, Vue 2/3, Vuetify, Bootstrap, TypeScript, JavaScript, WebSocket.",
               ],
             },
             {
-              title: "Backend and Data",
+              title: "Backend",
               items: [
-                "NestJS, Python APIs, relational data modeling, payment integrations, data visualization, scraping workflows.",
+                "NestJS, Node.js, Python APIs, GraphQL, REST APIs, unit testing.",
               ],
             },
             {
-              title: "Product Systems",
+              title: "Data and Architecture",
               items: [
-                "Document rendering, template systems, subscription flows, admin tools, project/task management systems.",
+                "MongoDB, PostgreSQL, MySQL, Redis, Kafka, event-driven architecture, JSON, GeoJSON.",
+              ],
+            },
+            {
+              title: "AI-assisted Development",
+              items: [
+                "ChatGPT, Claude Code, Codex, OpenSpec, specification-driven development.",
+              ],
+            },
+            {
+              title: "Infrastructure and Tooling",
+              items: [
+                "Docker, Docker Compose, Puppeteer, Paged.js, Folium, Leaflet, OpenStreetMap, Google Maps Geocoding API.",
+              ],
+            },
+          ],
+        },
+        {
+          title: "Selected Project",
+          entries: [
+            {
+              title: "IFOC · Intelligent Factory Operations Copilot",
+              meta: "Vue 3 · NestJS · MongoDB · Kafka · OpenTelemetry",
+              items: [
+                "Built an event-driven smart-factory operations platform for machine-state monitoring, event tracking, rule evaluation, alert workflows, and operational dashboards.",
+                "Separated immutable event history, current-state projections, alert interpretation, and AI insights using a modular-monolith architecture.",
+                "Developed and verified the system with Docker Compose, automated backend tests, API checks, and browser-based end-to-end flows.",
               ],
             },
           ],
@@ -150,7 +183,9 @@ export const copy = {
           entries: [
             {
               title: "Working Languages",
-              items: ["Mandarin Chinese, English."],
+              items: [
+                "Mandarin Chinese: native. English: conversational and comfortable reading technical documentation.",
+              ],
             },
           ],
         },
@@ -191,6 +226,10 @@ export const copy = {
       studio: "工作室",
       writing: "文字",
     },
+    projectActions: {
+      readMore: "閱讀更多",
+      backToProjects: "返回作品",
+    },
     hero: {
       title: "為生活。",
       lede: "一些作品、一點筆記、拼湊的文字，和一大堆拉哩拉匝的五a某a。",
@@ -208,10 +247,10 @@ export const copy = {
     },
     resume: {
       eyebrow: "履歷",
-      title: "AI應用與結合的軟體工程師",
-      description: "AI應用、前後端產品、文件系統、資料工具與整合服務的經驗。",
+      title: "產品導向軟體工程師",
+      description: "全端產品、事件驅動系統與規格驅動的 AI 協作開發。",
       summary:
-        "我主要開發面向產品的軟體，重視可維護的介面、內容與文件流程，以及那些讓團隊工作更順的小系統。",
+        "具約五年經驗，能將需求轉化為 Angular／Vue 前端、NestJS／Node.js／Python 後端、資料流程與 Kafka 跨服務整合，並以 AI 工具協助打造可維護、可驗證的產品。",
       links: [
         { label: "Email", href: "mailto:cavalown@gmail.com" },
         {
@@ -221,9 +260,9 @@ export const copy = {
         { label: "GitHub", href: "https://github.com/cavalown" },
       ],
       highlights: [
-        "熟悉以 Angular、Angular Material、NgRx 建置產品介面。",
-        "有 NestJS、Python API、訂閱流程與金流串接等後端服務經驗。",
-        "參與過文件模板渲染、後台系統、資料視覺化與內部工具開發。",
+        "獨立交付以 Angular、NgRx、Angular Material 與 WebSocket 建置的內部平台完整前端。",
+        "從零規劃 SaaS 訂閱後端，涵蓋付款、續約、方案變更、非同步啟用、重試與退款。",
+        "使用 ChatGPT、Claude Code、Codex 與 OpenSpec 實踐規格驅動的 AI 協作開發。",
       ],
       sections: [
         {
@@ -233,28 +272,31 @@ export const copy = {
               title: "Software Engineer",
               meta: "TuringText · 2023 年 8 月 - 現在 · 高雄",
               items: [
-                "使用 Angular 建置專案與任務管理流程的前端介面。",
-                "開發保險產業使用的文件模板與相關呈現流程。",
-                "設計訂閱系統資料模型、產品與方案管理流程，並串接啟用服務所需的資料流程。",
-                "開發訂閱系統後端、續訂服務，並整合銀行刷卡金流。",
+                "獨立開發 Angular、NgRx、Angular Material 與 WebSocket 內部專案管理平台完整前端，完成第一版並交付內部使用者測試驗收。",
+                "將 Excel 管理流程整合為專案、任務、客戶、產品、價格、帳單、PDF、權限與聊天室等系統化流程。",
+                "從零規劃並開發 NestJS、MongoDB 與 Kafka SaaS 訂閱後端，使用 GraphQL 與 REST API，涵蓋信用卡付款、續約、方案升降級、非同步服務啟用、重試與退款。",
+                "設計 Kafka 事件驅動工作流程與跨服務補償機制，處理付款、訂閱與服務啟用之間的非同步及異常情境。",
+                "因應產品需求變更調整資料模型與訂閱規則，並以單元測試驗證訂閱生命週期、續約及方案變更情境。",
               ],
             },
             {
               title: "Software Engineer",
               meta: "SSMOLab · 2021 年 11 月 - 2023 年 7 月 · 高雄",
               items: [
-                "開發文件渲染服務 API 與文件模板產製流程。",
-                "實作後台管理介面、API 串接與官網前端頁面。",
-                "建立專案程式架構，並驗證表單轉文件流程的可行性。",
+                "開發後台管理系統前端與流程選擇後端 API。",
+                "獨立使用 Vue 3 與 JSON 資料製作超過 300 份保單、合約及服務通知模板。",
+                "串接 Puppeteer 渲染 API 產出 HTML／PDF，並使用 Paged.js 製作分頁文件。",
+                "完成 Form-to-Document 概念驗證，將網頁表單輸入轉為 PDF 並獲需求方認可。",
               ],
             },
             {
               title: "Data and DevOps Engineer",
               meta: "絡客思行銷科技股份有限公司 · 2021 年 3 月 - 2021 年 9 月 · 台北",
               items: [
-                "維護 Python API 與地理資料查詢、比對流程。",
-                "製作地點資料視覺化，包含熱力圖與熱點圖。",
-                "處理 Google Maps API、資料爬蟲、資料擷取與比對套件，以及 Line Notify 廣告監控通知。",
+                "開發及維護處理手機 App SDK 位置資料與廣告地點分析的 Python API。",
+                "使用 Folium、Leaflet、OpenStreetMap 與行政區 GeoJSON 建立互動式熱力圖。",
+                "串接 Google Maps Geocoding API，開發商家地址爬蟲與資料比對工具。",
+                "以 crontab 與 Line Notify 自動化廣告監控及每小時推送／開啟數量彙報。",
               ],
             },
           ],
@@ -265,19 +307,45 @@ export const copy = {
             {
               title: "Frontend",
               items: [
-                "Angular、Angular Material、NgRx、TypeScript、HTML、CSS、響應式介面開發。",
+                "Angular、NgRx、Angular Material、Vue 2/3、Vuetify、Bootstrap、TypeScript、JavaScript、WebSocket。",
               ],
             },
             {
-              title: "Backend and Data",
+              title: "Backend",
               items: [
-                "NestJS、Python API、關聯式資料模型、金流串接、資料視覺化、資料爬蟲流程。",
+                "NestJS、Node.js、Python API、GraphQL、REST API、單元測試。",
               ],
             },
             {
-              title: "Product Systems",
+              title: "Data and Architecture",
               items: [
-                "文件渲染、模板系統、訂閱流程、後台工具、專案與任務管理系統。",
+                "MongoDB、PostgreSQL、MySQL、Redis、Kafka、事件驅動架構、JSON、GeoJSON。",
+              ],
+            },
+            {
+              title: "AI-assisted Development",
+              items: [
+                "ChatGPT、Claude Code、Codex、OpenSpec、規格驅動開發。",
+              ],
+            },
+            {
+              title: "Infrastructure and Tooling",
+              items: [
+                "Docker、Docker Compose、Puppeteer、Paged.js、Folium、Leaflet、OpenStreetMap、Google Maps Geocoding API。",
+              ],
+            },
+          ],
+        },
+        {
+          title: "精選專案",
+          entries: [
+            {
+              title: "IFOC · 智慧製造營運助理系統",
+              meta: "Vue 3 · NestJS · MongoDB · Kafka · OpenTelemetry",
+              items: [
+                "開發事件驅動的智慧工廠營運平台，提供機台狀態監控、事件追蹤、規則判斷、告警流程與營運儀表板。",
+                "以模組化單體架構分離不可變事件歷史、目前狀態投影、告警判斷與 AI 洞察。",
+                "使用 Docker Compose、自動化後端測試、API 檢查與瀏覽器端流程驗證整套系統。",
               ],
             },
           ],
@@ -302,7 +370,7 @@ export const copy = {
           entries: [
             {
               title: "工作語言",
-              items: ["中文、英文。"],
+              items: ["中文：母語。英文：日常會話，可閱讀英文技術文件。"],
             },
           ],
         },

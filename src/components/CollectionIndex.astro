@@ -15,7 +15,9 @@ const { collection, entries, locale } = Astro.props;
 const sectionCopy = copy[locale].sections[collection];
 const label = copy[locale].nav[collection];
 const gridClass =
-  collection === "projects" ? "content-grid" : "content-grid content-grid--articles";
+  collection === "projects"
+    ? "content-grid content-grid--projects"
+    : "content-grid content-grid--articles";
 const tagCounts = entries
   .flatMap((entry) => getEntryTags(entry))
   .reduce<Map<string, number>>((counts, tag) => {
@@ -47,11 +49,17 @@ const tags = [...tagCounts.entries()].sort(([a], [b]) => a.localeCompare(b));
     {
       entries.map((entry) => (
         <ContentCard
-          href={withLocale(`/${collection}/${entry.slug}/`, locale)}
+          href={withLocale(
+            `/${collection}/${entry.collection === "projects" ? entry.data.projectSlug : entry.slug}/`,
+            locale,
+          )}
           title={entry.data.title}
           summary={entry.data.summary}
           date={entry.data.date}
           tags={getEntryTags(entry)}
+          image={entry.collection === "projects" ? entry.data.coverImage : undefined}
+          imageAlt={entry.collection === "projects" ? entry.data.coverAlt : undefined}
+          ctaLabel={entry.collection === "projects" ? copy[locale].projectActions.readMore : undefined}
         />
       ))
     }
