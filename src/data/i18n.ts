@@ -35,6 +35,7 @@ export const copy = {
       projects: "Projects",
       studio: "Studio",
       writing: "Writing",
+      cats: "Cats",
     },
     projectActions: {
       readMore: "Read more",
@@ -225,6 +226,7 @@ export const copy = {
       projects: "作品",
       studio: "工作室",
       writing: "文字",
+      cats: "貓咪",
     },
     projectActions: {
       readMore: "閱讀更多",
@@ -324,9 +326,7 @@ export const copy = {
             },
             {
               title: "AI-assisted Development",
-              items: [
-                "ChatGPT、Claude Code、Codex、OpenSpec、規格驅動開發。",
-              ],
+              items: ["ChatGPT、Claude Code、Codex、OpenSpec、規格驅動開發。"],
             },
             {
               title: "Infrastructure and Tooling",

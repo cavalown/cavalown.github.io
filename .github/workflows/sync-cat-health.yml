@@ -1,0 +1,49 @@
+name: Sync cat health notes
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17,47 * * * *"
+permissions:
+  contents: write
+concurrency:
+  group: sync-cat-health
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Read health notes only
+        run: npm run sync:cats
+        env:
+          H10SBRAIN_TOKEN: ${{ secrets.H10SBRAIN_TOKEN }}
+          GH_TOKEN: ${{ secrets.H10SBRAIN_TOKEN }}
+      - run: npm run test:cats
+      - run: npm run build
+      - name: Save updated snapshot
+        id: snapshot
+        shell: bash
+        run: |
+          if git diff --quiet -- src/data/cats.generated.json; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/cats.generated.json
+          git commit -m 'Update cat health notes'
+          git push
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Trigger Cloudflare build when hook is configured
+        if: steps.snapshot.outputs.changed == 'true'
+        env:
+          DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$DEPLOY_HOOK" ]; then
+            curl --fail --silent --show-error --request POST "$DEPLOY_HOOK" > /dev/null
+          fi

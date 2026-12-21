@@ -12,6 +12,7 @@ export const navItems = [
   { href: "/projects/", key: "projects" },
   { href: "/studio/", key: "studio" },
   { href: "/writing/", key: "writing" },
+  { href: "/cats/", key: "cats" },
 ] as const;
 
 export const socialLinks = [

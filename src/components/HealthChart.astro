@@ -1,0 +1,57 @@
+---
+import { labGroups, type Cat } from "@data/cats";
+interface Props { cat: Cat; }
+const { cat } = Astro.props;
+const groups = labGroups(cat);
+---
+{Object.keys(groups).length > 0 && <div class="health-chart" data-health-chart data-readings={JSON.stringify(groups)}>
+  <label for={`metric-${cat.id}`}>檢驗項目 <select id={`metric-${cat.id}`} data-metric>{Object.keys(groups).map(key => <option value={key} selected={key === "MCV · fL"}>{key}</option>)}</select></label>
+  <p data-chart-caption aria-live="polite"></p>
+  <svg viewBox="0 0 680 240" role="img" aria-label="所選檢驗項目的歷次觀測點" data-chart-svg></svg>
+  <p class="health-muted">各點保留原始單位；不同醫院、儀器及參考區間並列，未直接判定改善或惡化。單次結果為基準點。</p>
+  <div class="health-table-wrap" tabindex="0" role="region" aria-label="圖表對應的完整數據"><table><thead><tr>{["紀錄用檢查日期／時間", "原始結果", "單位", "本次參考區間", "報告標記", "醫院／儀器或方法"].map(label => <th scope="col">{label}</th>)}</tr></thead><tbody data-chart-table></tbody></table></div>
+  <noscript><p>圖表需要 JavaScript；下方完整檢驗紀錄可直接閱讀。</p></noscript>
+</div>}
+<script>
+  type Reading = { date: string; result: string; value: number; unit: string; range: string; flag: string; method: string };
+  document.querySelectorAll<HTMLElement>("[data-health-chart]").forEach(root => {
+    const groups: Record<string, Reading[]> = JSON.parse(root.dataset.readings ?? "{}");
+    const select = root.querySelector<HTMLSelectElement>("[data-metric]")!;
+    const svg = root.querySelector<SVGSVGElement>("[data-chart-svg]")!;
+    const table = root.querySelector("[data-chart-table]")!;
+    function draw() {
+      const rows = [...groups[select.value]].sort((a, b) => a.date.localeCompare(b.date));
+      root.querySelector("[data-chart-caption]")!.textContent = `${select.value} · ${rows.length === 1 ? "單次檢驗基準" : `${rows.length} 筆觀測紀錄`}（日期依來源筆記，可能由列印日代入）`;
+      svg.replaceChildren(); table.replaceChildren();
+      const values = rows.map(row => row.value);
+      const minimum = Math.min(...values), maximum = Math.max(...values);
+      const padding = Math.max((maximum - minimum) * 0.2, Math.abs(maximum) * 0.05, 0.1);
+      const low = minimum - padding, high = maximum + padding;
+      const dates = rows.map(row => Date.parse(row.date.slice(0, 10)));
+      const first = Math.min(...dates), last = Math.max(...dates);
+      function element(tag: string, attrs: Record<string, string | number>, text?: string) {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
+        if (text !== undefined) node.textContent = text;
+        svg.append(node); return node;
+      }
+      for (let i = 0; i < 4; i++) {
+        const y = 22 + i * 56;
+        element("line", { x1: 64, x2: 620, y1: y, y2: y, stroke: "var(--color-line)" });
+        element("text", { x: 56, y: y + 5, "text-anchor": "end", fill: "currentColor", "font-size": 14 }, (high - (high - low) * i / 3).toFixed(2));
+      }
+      rows.forEach((row, i) => {
+        const x = first === last ? 342 : 96 + (dates[i] - first) / (last - first) * 480;
+        const y = 22 + (high - row.value) / (high - low) * 168;
+        const point = element("circle", { cx: x, cy: y, r: 6, fill: "var(--color-primary)" });
+        const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+        title.textContent = `${row.date}: ${row.result} ${row.unit}; ${row.range}; ${row.method}`; point.append(title);
+        if (i === 0 || i === rows.length - 1) element("text", { x, y: 223, "text-anchor": "middle", fill: "currentColor", "font-size": 14 }, row.date.slice(0, 10));
+        const tr = document.createElement("tr");
+        [row.date, row.result, row.unit, row.range, row.flag, row.method].forEach(value => { const td = document.createElement("td"); td.textContent = value; tr.append(td); });
+        table.append(tr);
+      });
+    }
+    select.addEventListener("change", draw); draw();
+  });
+</script>

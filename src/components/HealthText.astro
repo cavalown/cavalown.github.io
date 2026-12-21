@@ -1,0 +1,19 @@
+---
+import { resolveNote } from "@data/cats";
+interface Props { text: string; base: string; }
+const { text, base } = Astro.props;
+const tokens = text.split(/(!?\[\[[^\]]+\]\]|\[[^\]]+\]\(https?:\/\/[^)]+\)|\*\*[^*]+\*\*)/g).filter(Boolean);
+---
+{tokens.map(token => {
+  const wiki = token.match(/^(!?)\[\[(.+)\]\]$/);
+  if (wiki) {
+    const [target, label] = wiki[2].split(/\\?\|/);
+    const href = resolveNote(target, base);
+    const title = label ?? target.split("/").at(-1);
+    return href ? <a href={href}>{title}</a> : <span class="health-source-label" title="來源筆記或附件未匯入網站">{title}</span>;
+  }
+  const external = token.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+  if (external) return <a href={external[2]} target="_blank" rel="noopener noreferrer">{external[1]}</a>;
+  if (token.startsWith("**") && token.endsWith("**")) return <strong>{token.slice(2, -2)}</strong>;
+  return token;
+})}

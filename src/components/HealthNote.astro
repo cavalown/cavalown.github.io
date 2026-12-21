@@ -1,0 +1,14 @@
+---
+import { noteBlocks } from "@data/cats";
+import HealthText from "./HealthText.astro";
+interface Props { markdown: string; base: string; }
+const { markdown, base } = Astro.props;
+---
+<div class="health-note" lang="zh-Hant">
+  {noteBlocks(markdown).map(block => {
+    if (block.type === "heading") return <h3>{block.text}</h3>;
+    if (block.type === "table") return <div class="health-table-wrap" role="region" aria-label={block.headers.join("、")} tabindex="0"><table><thead><tr>{block.headers.map(header => <th scope="col"><HealthText text={header} base={base} /></th>)}</tr></thead><tbody>{block.rows.map(row => <tr>{row.map(cell => <td><HealthText text={cell} base={base} /></td>)}</tr>)}</tbody></table>{block.rows.length === 0 && <p class="health-muted">尚未提供紀錄</p>}</div>;
+    if (block.type === "item") return <p class="health-note-item"><HealthText text={block.text} base={base} /></p>;
+    return <p><HealthText text={block.text} base={base} /></p>;
+  })}
+</div>

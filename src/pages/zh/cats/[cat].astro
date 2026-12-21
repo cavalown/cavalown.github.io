@@ -1,0 +1,7 @@
+---
+import CatHealthPage from "@components/CatHealthPage.astro";
+import { cats } from "@data/cats";
+export function getStaticPaths() { return cats.map(cat => ({ params: { cat: cat.id }, props: { cat } })); }
+const { cat } = Astro.props;
+---
+<CatHealthPage cat={cat} locale="zh" />

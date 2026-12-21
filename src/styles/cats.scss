@@ -1,0 +1,395 @@
+main:has(.cat-health) {
+  min-width: 0;
+}
+
+.cat-health {
+  font-size: 1rem;
+  line-height: 1.75;
+  min-width: 0;
+}
+.cat-health h1,
+.cat-health h2,
+.cat-health h3 {
+  font-family: var(--font-heading);
+  color: var(--color-text);
+}
+.health-heading {
+  max-width: 52rem;
+  margin-bottom: 2.5rem;
+}
+.health-heading h1 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.35;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+.health-intro {
+  font-size: 1.12rem;
+  color: var(--color-muted);
+  margin-block: 1.2rem;
+}
+.cat-health .eyebrow {
+  font-size: 0.875rem;
+}
+.health-muted {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.health-tabs,
+.health-section-links {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.health-tabs {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+  margin-bottom: 2rem;
+}
+.health-tabs a {
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  padding: 0.55rem 1.15rem;
+  text-decoration: none;
+}
+.health-tabs a[aria-current] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+.health-section-links {
+  gap: 1.5rem;
+}
+.health-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.health-card {
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  padding: 0;
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.health-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.cat-monogram {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+}
+.health-card--1 .cat-monogram {
+  background: var(--color-secondary-soft);
+  color: #896a26;
+}
+.health-card--2 .cat-monogram {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.health-badge {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+.health-card h2 {
+  font-size: 2rem;
+  margin: 1.2rem 0 0.5rem;
+}
+.health-card h2 a {
+  text-decoration: none;
+}
+.health-weight {
+  font-size: 2rem;
+  line-height: 1.3;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.health-card dl {
+  border-block: 1px solid var(--color-line);
+  padding-block: 1rem;
+  font-size: 0.875rem;
+}
+.health-card dt {
+  color: var(--color-muted);
+}
+.health-card dd {
+  margin: 0.15rem 0 0.7rem;
+}
+.health-card dd:last-child {
+  margin-bottom: 0;
+}
+.health-concern {
+  font-size: 0.95rem;
+  margin: 0 0 1.5rem;
+}
+.health-card .pill-link {
+  margin-top: auto;
+  font-size: 0.95rem;
+}
+.health-section {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-line);
+  scroll-margin-top: 1.5rem;
+}
+.health-section h2 {
+  font-size: 1.9rem;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+.health-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.cat-health select {
+  appearance: auto;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 0.45rem;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  max-width: 100%;
+}
+.health-timeline article {
+  display: grid;
+  grid-template-columns: 7rem 1fr auto;
+  gap: 1.5rem;
+  align-items: start;
+  border-top: 1px solid var(--color-line);
+  padding-block: 1.4rem;
+}
+.health-timeline article[hidden] {
+  display: none;
+}
+.health-timeline time {
+  color: var(--color-primary);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.health-timeline h3 {
+  margin: 0.25rem 0;
+  font-size: 1.2rem;
+}
+.health-timeline h3 a {
+  text-decoration: none;
+}
+.health-timeline p {
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+.health-devices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.health-devices article {
+  border: 1px dashed var(--color-line);
+  border-radius: 0.75rem;
+  padding: 1.4rem;
+}
+.health-devices h3 {
+  margin: 0.8rem 0;
+  font-size: 1.25rem;
+}
+.health-devices p {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+.health-note {
+  overflow-wrap: anywhere;
+}
+.health-note h3 {
+  font-size: 1.3rem;
+  margin: 2rem 0 1rem;
+}
+.health-note p {
+  margin-block: 0.75rem;
+}
+.health-note-item {
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-line);
+}
+.health-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+}
+.health-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.health-table-wrap th,
+.health-table-wrap td {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-line);
+  min-width: 7rem;
+  max-width: 25rem;
+  vertical-align: top;
+}
+.health-table-wrap th {
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+  font-weight: 600;
+}
+.health-table-wrap td {
+  background: var(--color-surface);
+}
+.health-table-wrap .health-muted {
+  padding-inline: 1rem;
+}
+.health-source-label {
+  color: var(--color-muted);
+}
+.health-visit {
+  border: 1px solid var(--color-line);
+  border-radius: 0.6rem;
+  margin-top: 1rem;
+  background: var(--color-surface);
+  scroll-margin-top: 1rem;
+}
+.health-visit summary {
+  cursor: pointer;
+  padding: 1.1rem;
+  font-weight: 600;
+}
+.health-visit summary span {
+  color: var(--color-primary);
+  display: inline-block;
+  margin-right: 0.75rem;
+}
+.health-visit-body {
+  padding: 0 1.2rem 1.2rem;
+  min-width: 0;
+}
+.health-chart {
+  margin-block: 1.5rem;
+}
+.health-chart svg {
+  width: 100%;
+  max-height: 20rem;
+  display: block;
+  color: var(--color-muted);
+}
+@media (max-width: 900px) {
+  .health-cards {
+    grid-template-columns: 1fr;
+  }
+  .health-card-content {
+    padding: 1.3rem;
+  }
+  .health-card dl {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 0.5rem;
+  }
+  .health-card dd {
+    margin: 0;
+  }
+}
+@media (max-width: 600px) {
+  .health-devices {
+    grid-template-columns: 1fr;
+  }
+  .health-timeline article {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .health-timeline article > a {
+    justify-self: start;
+  }
+  .health-heading {
+    margin-bottom: 1.5rem;
+  }
+  .health-section {
+    margin-top: 2.5rem;
+  }
+  .health-visit summary span {
+    display: block;
+  }
+  .health-visit-body {
+    padding-inline: 0.75rem;
+  }
+}
+
+.health-card-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 1rem 1rem 0 0;
+  background: var(--color-primary-soft);
+  text-decoration: none;
+}
+.health-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.health-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem;
+}
+.health-portrait-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 100%;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+.health-card--1 .health-card-media { background: var(--color-secondary-soft); }
+.health-card--2 .health-card-media { background: var(--color-accent-soft); }
+.health-portrait-placeholder .cat-monogram {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 2rem;
+  background: var(--color-surface);
+}
+.health-heading--portrait {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 18rem);
+  align-items: center;
+  gap: 2rem;
+}
+.health-detail-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+@media (max-width: 900px) {
+  .health-card-content { padding: 1.3rem; }
+}
+@media (max-width: 600px) {
+  .health-heading--portrait { grid-template-columns: 1fr; }
+  .health-detail-portrait { max-width: 20rem; }
+}

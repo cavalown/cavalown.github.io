@@ -1,0 +1,81 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { cats, syncedAt, field, weight, sourceHref, textOnly, type Cat } from "@data/cats";
+import { type Locale, withLocale } from "@data/i18n";
+import HealthNote from "./HealthNote.astro";
+import HealthChart from "./HealthChart.astro";
+import "@styles/cats.scss";
+import { catPortraits } from "@data/cat-portraits";
+interface Props { cat?: Cat; locale?: Locale; }
+const { cat, locale = "zh" } = Astro.props;
+const portrait = cat ? catPortraits[cat.id] : undefined;
+const base = withLocale("/cats/", locale);
+const visits = cats.flatMap(item => item.visits.map(visit => ({ ...visit, cat: item, index: item.visits.indexOf(visit) }))).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+---
+<BaseLayout locale={locale} title={cat ? `${cat.name}的健康紀錄` : "貓咪健康紀錄"} description="花花、柳丁、橘子的就醫紀錄、檢驗結果與健康追蹤。">
+  <div class="cat-health" lang="zh-Hant">
+    <header class:list={["health-heading", { "health-heading--portrait": portrait }]}><div>
+      <p class="eyebrow">Life with cats</p>
+      <h1>{cat ? `${cat.name}的健康紀錄` : "把每一次照護，好好記下。"}</h1>
+      <p class="health-intro">{cat ? "保留每次檢查的結果，也留意還需要追蹤的事。" : "花花、柳丁、橘子。從就醫與檢查開始，慢慢累積他們的健康日常。"}</p>
+      <p class="health-muted">筆記同步：{syncedAt}（台北時間）· 健康狀態確認日以各筆紀錄為準</p>
+      </div>
+      {portrait && <img class="health-detail-portrait" src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} decoding="async" />}
+    </header>
+    <nav class="health-tabs" aria-label="選擇貓咪">
+      <a href={base} aria-current={!cat ? "page" : undefined}>全部貓咪</a>
+      {cats.map(item => <a href={`${base}${item.id}/`} aria-current={cat?.id === item.id ? "page" : undefined}>{item.name}</a>)}
+    </nav>
+    {!cat ? <>
+      <section class="health-cards" aria-label="三隻貓的健康總覽">
+        {cats.map((item, i) => <article class={`health-card health-card--${i}`}>
+          <a class="health-card-media" href={`${base}${item.id}/`} aria-label={`查看${item.name}的健康紀錄`}>
+            {catPortraits[item.id] ? <img src={catPortraits[item.id]!.src} alt={catPortraits[item.id]!.alt} width={catPortraits[item.id]!.width} height={catPortraits[item.id]!.height} style={{ objectPosition: catPortraits[item.id]!.position }} decoding="async" /> : <span class="health-portrait-placeholder"><span class="cat-monogram" aria-hidden="true">{item.name.slice(0, 1)}</span><span>{item.name}的照片待補</span></span>}
+          </a>
+          <div class="health-card-content">
+          <div class="health-card-top"><span class="cat-monogram" aria-hidden="true">{item.name.slice(0, 1)}</span><span class="health-badge">{item.visits.length} 次檢查紀錄</span></div>
+          <h2><a href={`${base}${item.id}/`}>{item.name}</a></h2>
+          <p class="health-weight">{weight(item).match(/[\d.]+\s*kg/)?.[0] ?? "體重待補"}</p>
+          <p class="health-muted">{weight(item)}</p>
+          <dl><dt>最近一筆檢查</dt><dd>{item.visits.find(visit => visit.date)?.date ?? "日期待確認"}</dd><dt>摘要更新</dt><dd>{field(item.overview.markdown, "最新資料登錄日")}</dd></dl>
+          <p class="health-concern">{field(item.overview.markdown, "目前症狀")}</p>
+          <a class="pill-link" href={`${base}${item.id}/`}>查看{item.name}的紀錄</a>
+          </div>
+        </article>)}
+      </section>
+      <section class="health-section" aria-labelledby="timeline-heading">
+        <div class="health-section-heading"><div><p class="eyebrow">Medical history</p><h2 id="timeline-heading">就醫與檢查時間軸</h2></div>
+          <label>篩選貓咪 <select data-cat-filter><option value="all">全部貓咪</option>{cats.map(item => <option value={item.id}>{item.name}</option>)}</select></label>
+        </div>
+        <p class="health-muted">日期沿用來源筆記；目前報告多以列印日期代入紀錄用檢查日期，實際就診／採檢日仍待確認。</p>
+        <div class="health-timeline">{visits.map(visit => <article data-visit-cat={visit.cat.id}><time>{visit.date ?? "日期待確認"}</time><div><span class="health-badge">{visit.cat.name}</span><h3><a href={`${base}${visit.cat.id}/#visit-${visit.index}`}>{visit.title}</a></h3><p>{textOnly(field(visit.markdown, "紀錄用檢查日期"))}</p></div><a href={`${base}${visit.cat.id}/#visit-${visit.index}`}>查看紀錄</a></article>)}</div>
+        <p class="health-muted" data-filter-count aria-live="polite">共 {visits.length} 筆紀錄</p>
+      </section>
+    </> : <>
+      <nav class="health-section-links" aria-label="健康紀錄章節"><a href="#overview">健康總覽</a><a href="#visits">就醫紀錄</a><a href="#labs">檢驗結果</a><a href="#daily">日常照護</a></nav>
+      <section id="overview" class="health-section"><div class="health-section-heading"><h2>健康總覽與追蹤</h2><a href={sourceHref(cat.overview.path)} target="_blank" rel="noopener noreferrer">來源筆記</a></div><HealthNote markdown={cat.overview.markdown} base={base} /></section>
+      <section id="visits" class="health-section"><h2>歷次就醫與檢查</h2>{cat.visits.length === 0 && <p>尚未有就醫紀錄。</p>}{cat.visits.map((visit, i) => <details class="health-visit" id={`visit-${i}`} open={i === 0}><summary><span>{visit.date ?? "日期待確認"}</span> {visit.title}</summary><div class="health-visit-body"><a href={sourceHref(visit.path)} target="_blank" rel="noopener noreferrer">來源筆記</a><HealthNote markdown={visit.markdown} base={base} /></div></details>)}</section>
+      <section id="labs" class="health-section"><h2>檢驗結果與觀測</h2><HealthChart cat={cat} /><details class="health-visit"><summary>完整檢驗表與來源說明</summary><div class="health-visit-body"><a href={sourceHref(cat.trend.path)} target="_blank" rel="noopener noreferrer">來源筆記</a><HealthNote markdown={cat.trend.markdown} base={base} /></div></details></section>
+    </>}
+    <section id="daily" class="health-section" aria-labelledby="daily-heading"><p class="eyebrow">Everyday care</p><h2 id="daily-heading">日常照護，慢慢補齊。</h2><p class="health-muted">之後把吃飯、喝水和如廁紀錄，與就醫時間放在一起看。</p><div class="health-devices">{[{ title: "飲食紀錄", device: "餵食機", detail: "餵食時間、供應量、實吃量（設備支援時）" }, { title: "飲水紀錄", device: "飲水機", detail: "飲水時間、飲水量與設備紀錄" }, { title: "如廁紀錄", device: "貓砂機", detail: "使用時間、次數與量測體重（設備支援時）" }].map(item => <article><span class="health-badge">尚未串接 · 無資料</span><h3>{item.title}</h3><p>{item.detail}</p><span class="health-muted">{item.device}</span></article>)}</div><p class="health-muted">共用設備的紀錄若無法辨識貓咪，會保留為家庭共用資料；供應量和實際攝取量會分開記錄。</p></section>
+  </div>
+</BaseLayout>
+<script>
+  const filter = document.querySelector<HTMLSelectElement>("[data-cat-filter]");
+  filter?.addEventListener("change", () => {
+    let count = 0;
+    document.querySelectorAll<HTMLElement>("[data-visit-cat]").forEach(row => {
+      row.hidden = filter.value !== "all" && row.dataset.visitCat !== filter.value;
+      if (!row.hidden) count++;
+    });
+    const countLabel = document.querySelector("[data-filter-count]");
+    if (countLabel) countLabel.textContent = `共 ${count} 筆紀錄`;
+  });
+  function openVisit() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id.startsWith("visit-")) return;
+    const visit = document.getElementById(id);
+    if (visit instanceof HTMLDetailsElement) { visit.open = true; visit.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openVisit); openVisit();
+</script>
