@@ -1,0 +1,84 @@
+---
+import { catPortraits } from "@data/cat-portraits";
+import profiles from "@data/cat-profiles.json";
+import { catAge } from "@data/cat-age.mjs";
+import { field, weight, type Cat } from "@data/cats";
+interface Props { cat: Cat; base: string; }
+const { cat, base } = Astro.props;
+const profile = profiles[cat.id as keyof typeof profiles];
+const photo = catPortraits[cat.id];
+const href = `${base}${cat.id}/`;
+const sexNote = field(cat.overview.markdown, "性別／結紮");
+const sex = sexNote.includes("公貓") ? "男生" : sexNote.includes("母貓") ? "女生" : "待補";
+const latestExam = cat.visits.find(visit => visit.title.includes("健檢"));
+const vaccineStatus = profile.vaccineWithinYear === null ? "待補紀錄" : profile.vaccineWithinYear ? "已完成" : "未完成";
+---
+<article class={`cat-passport cat-passport--${cat.id}`}>
+  <a class="passport-photo" href={href} aria-label={`查看${cat.name}的健康紀錄`}>
+    {photo ? <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} style={{ objectPosition: photo.position }} decoding="async" /> : <span class="photo-pending">{cat.name}的照片待補</span>}
+    <span class="passport-sticker" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor"><ellipse cx="12" cy="17" rx="5" ry="7" transform="rotate(-25 12 17)"/><ellipse cx="23" cy="11" rx="5" ry="7"/><ellipse cx="34" cy="16" rx="5" ry="7" transform="rotate(25 34 16)"/><path d="M13 32c0-7 6-12 11-12s12 7 12 13c0 8-8 4-12 4s-11 3-11-5Z"/></svg></span>
+  </a>
+  <div class="passport-body">
+    <div class="passport-name-row"><div><p class="passport-kicker">健康小護照</p><h2><a href={href}>{cat.name}</a></h2></div><span class="passport-tag">{sexNote.includes("已結紮") ? "已結紮" : "結紮資料待補"}</span></div>
+    <dl class="passport-facts">
+      <div><dt>體重</dt><dd>{weight(cat).match(/[\d.]+\s*kg/)?.[0] ?? "待補"}</dd></div>
+      <div><dt>年齡</dt><dd data-cat-age data-birth-month={profile.birthMonth}>{catAge(profile.birthMonth)}</dd></div>
+      <div><dt>性別</dt><dd>{sex}</dd></div>
+    </dl>
+    <details class="passport-basis"><summary>體重與年齡依據</summary><p>{weight(cat)}</p><p>出生月份：{profile.birthMonth.replace("-", "/")}，年齡依台北時間估算。</p></details>
+    <section class="passport-care" aria-label={`${cat.name}的疫苗紀錄`}>
+      <div class="care-heading"><h3><span aria-hidden="true">♡</span> 疫苗守護</h3><span class="care-status">{vaccineStatus}</span></div>
+      <dl><div><dt>一年內完成疫苗</dt><dd>{profile.vaccineWithinYear === null ? "待確認" : profile.vaccineWithinYear ? "是" : "否"}</dd></div><div><dt>預計下次疫苗日</dt><dd>{profile.nextVaccineDate ?? "日期待補"}</dd></div></dl>
+    </section>
+    <section class="passport-care" aria-label={`${cat.name}的年度健檢`}>
+      <div class="care-heading"><h3><span aria-hidden="true">✧</span> 年度健檢</h3><span class="care-status">{profile.annualExamYear ? `${profile.annualExamYear} 年已完成` : "完成狀態待補"}</span></div>
+      <dl><div><dt>最近健檢報告</dt><dd>{latestExam?.date ?? "日期待補"}</dd></div><div><dt>預計下次健檢日</dt><dd>{profile.nextAnnualExamDate ?? "日期待補"}</dd></div></dl>
+    </section>
+    <a class="passport-link" href={href}>翻開{cat.name}的健康紀錄 <span aria-hidden="true">♡</span></a>
+  </div>
+</article>
+<script>
+  import { catAge } from "@data/cat-age.mjs";
+  function refreshAges() {
+    document.querySelectorAll<HTMLElement>("[data-cat-age]").forEach(element => {
+      element.textContent = catAge(element.dataset.birthMonth);
+    });
+  }
+  refreshAges();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshAges(); });
+</script>
+<style>
+  .cat-passport { --pet-color: #315f91; --pet-tint: #e1edf9; --pet-soft: #f3f8fd; min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--pet-tint); border-radius: 1.8rem; padding: .6rem; background: #fffefb; box-shadow: 0 8px 28px rgb(65 79 56 / 5%); }
+  .cat-passport--liuding { --pet-color: #3e7251; --pet-tint: #e3f0e4; --pet-soft: #f3f9f2; }
+  .cat-passport--juzi { --pet-color: #a23f4b; --pet-tint: #f9e3e6; --pet-soft: #fff4f5; }
+  .passport-photo { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 1.3rem; background: var(--pet-tint); text-decoration: none; }
+  .passport-photo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: inherit; object-fit: cover; }
+  .passport-sticker { position: absolute; bottom: -.7rem; right: 1rem; width: 3.1rem; height: 3.1rem; display: grid; place-items: center; border: 4px solid #fffefb; border-radius: 1.1rem; background: var(--pet-tint); color: var(--pet-color); transform: rotate(9deg); }
+  .passport-sticker svg { width: 1.9rem; height: 1.9rem; }
+  .passport-body { padding: 1.4rem .8rem .7rem; display: flex; flex-direction: column; flex: 1; }
+  .passport-name-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: 1.1rem; }
+  .passport-kicker { color: var(--pet-color); font-size: .875rem; margin: 0 0 .15rem; }
+  .passport-name-row h2 { font-size: 2rem; line-height: 1.4; margin: 0; }
+  .passport-name-row h2 a { text-decoration: none; }
+  .passport-tag { font-size: .875rem; border: 1px solid var(--pet-tint); border-radius: 999px; padding: .2rem .65rem; color: var(--pet-color); background: var(--pet-soft); }
+  .passport-facts { display: grid; grid-template-columns: .95fr 1.5fr .65fr; gap: .45rem; margin: 0; padding: .9rem .65rem; border-radius: 1rem; background: var(--pet-tint); }
+  .passport-facts > div { min-width: 0; }
+  .passport-facts dt { font-size: .875rem; color: var(--pet-color); margin-bottom: .25rem; }
+  .passport-facts dd { margin: 0; font-size: 1rem; font-weight: 600; color: #39342e; font-variant-numeric: tabular-nums; }
+  .passport-basis { margin: .65rem .2rem 1rem; font-size: .875rem; color: #756b60; }
+  .passport-basis summary { cursor: pointer; }
+  .passport-basis p { margin: .45rem 0 0; }
+  .passport-care { padding: 1rem .85rem; background: var(--pet-soft); border: 1px solid var(--pet-tint); border-radius: 1rem; margin-bottom: .75rem; }
+  .care-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+  .care-heading h3 { margin: 0; font-size: 1rem; font-family: var(--font-body); }
+  .care-heading h3 span { color: var(--pet-color); margin-right: .2rem; }
+  .care-status { color: var(--pet-color); background: var(--pet-tint); padding: .15rem .5rem; border-radius: 999px; font-size: .875rem; }
+  .passport-care dl { margin: 0; display: grid; gap: .5rem; font-size: .875rem; }
+  .passport-care dl > div { display: flex; justify-content: space-between; gap: .6rem; }
+  .passport-care dt { color: #756b60; }
+  .passport-care dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .passport-link { display: flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; padding: .75rem .5rem; margin-top: auto; background: var(--pet-tint); color: var(--pet-color); font-size: .95rem; font-weight: 600; text-decoration: none; }
+  .passport-link:hover { background: var(--pet-color); color: white; }
+  .photo-pending { display: grid; height: 100%; place-items: center; }
+  @media (prefers-reduced-motion: no-preference) { .cat-passport { transition: transform 180ms ease, box-shadow 180ms ease; } .cat-passport:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgb(65 79 56 / 9%); } }
+</style>

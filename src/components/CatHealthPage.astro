@@ -1,8 +1,9 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { cats, syncedAt, field, weight, sourceHref, textOnly, type Cat } from "@data/cats";
+import { cats, syncedAt, field, sourceHref, textOnly, type Cat } from "@data/cats";
 import { type Locale, withLocale } from "@data/i18n";
 import HealthNote from "./HealthNote.astro";
+import CatStatusCard from "./CatStatusCard.astro";
 import HealthChart from "./HealthChart.astro";
 import "@styles/cats.scss";
 import { catPortraits } from "@data/cat-portraits";
@@ -24,25 +25,13 @@ const visits = cats.flatMap(item => item.visits.map(visit => ({ ...visit, cat: i
     </header>
     <nav class="health-tabs" aria-label="選擇貓咪">
       <a href={base} aria-current={!cat ? "page" : undefined}>全部貓咪</a>
-      {cats.map(item => <a href={`${base}${item.id}/`} aria-current={cat?.id === item.id ? "page" : undefined}>{item.name}</a>)}
+      {cats.map(item => <a class={`health-tab--${item.id}`} href={`${base}${item.id}/`} aria-current={cat?.id === item.id ? "page" : undefined}>{item.name}</a>)}
     </nav>
     {!cat ? <>
       <section class="health-cards" aria-label="三隻貓的健康總覽">
-        {cats.map((item, i) => <article class={`health-card health-card--${i}`}>
-          <a class="health-card-media" href={`${base}${item.id}/`} aria-label={`查看${item.name}的健康紀錄`}>
-            {catPortraits[item.id] ? <img src={catPortraits[item.id]!.src} alt={catPortraits[item.id]!.alt} width={catPortraits[item.id]!.width} height={catPortraits[item.id]!.height} style={{ objectPosition: catPortraits[item.id]!.position }} decoding="async" /> : <span class="health-portrait-placeholder"><span class="cat-monogram" aria-hidden="true">{item.name.slice(0, 1)}</span><span>{item.name}的照片待補</span></span>}
-          </a>
-          <div class="health-card-content">
-          <div class="health-card-top"><span class="cat-monogram" aria-hidden="true">{item.name.slice(0, 1)}</span><span class="health-badge">{item.visits.length} 次檢查紀錄</span></div>
-          <h2><a href={`${base}${item.id}/`}>{item.name}</a></h2>
-          <p class="health-weight">{weight(item).match(/[\d.]+\s*kg/)?.[0] ?? "體重待補"}</p>
-          <p class="health-muted">{weight(item)}</p>
-          <dl><dt>最近一筆檢查</dt><dd>{item.visits.find(visit => visit.date)?.date ?? "日期待確認"}</dd><dt>摘要更新</dt><dd>{field(item.overview.markdown, "最新資料登錄日")}</dd></dl>
-          <p class="health-concern">{field(item.overview.markdown, "目前症狀")}</p>
-          <a class="pill-link" href={`${base}${item.id}/`}>查看{item.name}的紀錄</a>
-          </div>
-        </article>)}
+        {cats.map(item => <CatStatusCard cat={item} base={base} />)}
       </section>
+      <p class="health-muted">疫苗與年度健檢的缺漏資料會逐步補齊。健檢報告日期可能依列印日代入；有報告不代表已確認完成年度健檢。</p>
       <section class="health-section" aria-labelledby="timeline-heading">
         <div class="health-section-heading"><div><p class="eyebrow">Medical history</p><h2 id="timeline-heading">就醫與檢查時間軸</h2></div>
           <label>篩選貓咪 <select data-cat-filter><option value="all">全部貓咪</option>{cats.map(item => <option value={item.id}>{item.name}</option>)}</select></label>

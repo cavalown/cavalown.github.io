@@ -58,6 +58,9 @@ main:has(.cat-health) {
   border-color: var(--color-primary);
   color: white;
 }
+.health-tabs .health-tab--huahua[aria-current] { background: #315f91; border-color: #315f91; }
+.health-tabs .health-tab--liuding[aria-current] { background: #3e7251; border-color: #3e7251; }
+.health-tabs .health-tab--juzi[aria-current] { background: #a23f4b; border-color: #a23f4b; }
 .health-section-links {
   gap: 1.5rem;
 }

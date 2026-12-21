@@ -56,3 +56,13 @@ test("snapshot remains complete, valid and includes every source visit", () => {
   );
   assert.ok(cats.every((cat) => cat.overview && cat.trend));
 });
+
+import { catAge } from "../src/data/cat-age.mjs";
+test("month-precision age uses Taipei date and does not guess missing birthdays", () => {
+  assert.equal(catAge("2015-10", new Date("2026-12-22T00:00:00Z")), "約 11 歲 2 個月");
+  assert.equal(catAge("2017-11", new Date("2026-12-22T00:00:00Z")), "約 9 歲 1 個月");
+  assert.equal(catAge("2017-11", new Date("2026-10-31T16:00:00Z")), "約 9 歲");
+  assert.equal(catAge(null), "待補");
+  assert.equal(catAge("2017-13"), "待補");
+  assert.equal(catAge("2027-01", new Date("2026-12-22T00:00:00Z")), "待確認");
+});
