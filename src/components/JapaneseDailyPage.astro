@@ -33,6 +33,9 @@ const newer = position > 0 ? lessons[position - 1] : undefined;
   </div>
 </BaseLayout>
 <script>
+  import { enhanceLessonTables } from "../scripts/lesson-table-carousel";
+  enhanceLessonTables();
+
   const search = document.querySelector<HTMLInputElement>("#lesson-search");
   if (search) {
     const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-lesson-card]"));
