@@ -56,7 +56,25 @@ const dailyJapanese = defineCollection({
   }),
 });
 
+const dailyEnglish = defineCollection({
+  type: "content",
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    day: z.number().int().positive(),
+    duration: z.string(),
+    chunks: z.array(z.object({
+      phrase: z.string(),
+      meaning: z.string(),
+      example: z.string(),
+      translation: z.string(),
+    })),
+    sourcePath: z.string(),
+  }),
+});
+
 export const collections = {
+  dailyEnglish,
   dailyJapanese,
   projects,
   studio,

@@ -1,0 +1,7 @@
+---
+import EnglishDailyPage from "@components/EnglishDailyPage.astro";
+import { getEnglishPaths } from "@data/english";
+export const getStaticPaths = getEnglishPaths;
+const { entry } = Astro.props;
+---
+<EnglishDailyPage entry={entry} locale="zh" />

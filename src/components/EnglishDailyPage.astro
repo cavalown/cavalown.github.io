@@ -1,0 +1,40 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getEnglishLessons, englishDate, englishTitle, type EnglishLesson } from "@data/english";
+import { type Locale, withLocale } from "@data/i18n";
+import EnglishChunkCard from "./EnglishChunkCard.astro";
+import { render } from "astro:content";
+import "@styles/study.scss";
+interface Props { locale: Locale; entry?: EnglishLesson; }
+const { locale, entry } = Astro.props;
+const base = withLocale("/english/", locale);
+const lessons = await getEnglishLessons();
+const rendered = entry ? await render(entry) : undefined;
+const Content = rendered?.Content;
+const position = entry ? lessons.findIndex(lesson => lesson.id === entry.id) : -1;
+const older = position >= 0 ? lessons[position + 1] : undefined;
+const newer = position > 0 ? lessons[position - 1] : undefined;
+---
+<BaseLayout locale={locale} title={entry ? entry.data.title : "English"} description="每日生活英文語塊、情境對話與開口練習。">
+  <div class="language-study english-study" lang="zh-Hant">
+    {!entry ? <>
+      <header class="study-heading"><h1 lang="en">English</h1><p>每天練習生活語塊，把英文說進自己的日常。</p><div class="study-course"><span>{lessons.length} 天筆記</span><span>每日語塊 · 情境口說</span></div></header>
+      <div class="study-toolbar"><h2>生活語塊</h2><label for="lesson-search">尋找課程<input id="lesson-search" type="search" placeholder="語塊、主題、日期或 Day" /></label></div>
+      <section class="study-grid" aria-label="每日課程，最新在前">{lessons.map((lesson, i) => <EnglishChunkCard entry={lesson} base={base} latest={i === 0} />)}</section>
+      <p id="lesson-no-results" hidden>找不到符合的課程，試試其他關鍵字。</p>
+      <p class="study-count" id="lesson-count" aria-live="polite">共 {lessons.length} 天</p>
+    </> : <>
+      <a class="article__back" href={base}>返回 English</a>
+      <header class="study-heading study-lesson-heading"><div class="study-card-meta"><span class="study-day">Day {entry.data.day}</span><time datetime={englishDate(entry)}>{englishDate(entry)}</time><span class="study-level">{entry.data.duration}</span></div><h1>{englishTitle(entry)}</h1></header>
+      <article class="study-lesson article__body">{Content && <Content />}</article>
+      <nav class="study-lesson-nav" aria-label="其他課程"><div>{older && <a href={`${base}${englishDate(older)}/`}>前一課 · Day {older.data.day}<br /><strong>{englishTitle(older)}</strong></a>}</div><div>{newer && <a href={`${base}${englishDate(newer)}/`}>下一課 · Day {newer.data.day}<br /><strong>{englishTitle(newer)}</strong></a>}</div></nav>
+      <a class="article__back" href={base}>返回所有課程</a>
+    </>}
+  </div>
+</BaseLayout>
+<script>
+  import { enhanceLessonTables } from "../scripts/lesson-table-carousel";
+  import { enhanceStudySearch } from "../scripts/study-search";
+  enhanceLessonTables();
+  enhanceStudySearch();
+</script>

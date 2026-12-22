@@ -15,7 +15,8 @@
     "format": "prettier --check .",
     "sync:cats": "node scripts/sync-cats.mjs",
     "test:cats": "node --test scripts/cat-records.test.mjs",
-    "sync:japanese": "node scripts/sync-japanese.mjs"
+    "sync:japanese": "node scripts/sync-japanese.mjs",
+    "sync:english": "node scripts/sync-english.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

@@ -11,12 +11,12 @@ const fullTitle = lessonTitle(entry);
 const [lead, topic] = fullTitle.split("：", 2);
 const cardTitle = topic ? (topic.endsWith("？") ? lead : topic) : fullTitle.replace(/^.+？(?=.+)/, "");
 ---
-<article class:list={["japanese-card", { "japanese-card--latest": latest }]} data-lesson-card data-search={[date, `Day ${day}`, lessonTitle(entry), level, sentence, kana, translation, ...grammar].join(" ").toLowerCase()}>
-  <div class="japanese-card-meta"><span class="japanese-day">Day {day}</span><time datetime={date}>{date}</time><span class="japanese-level">{level}</span></div>
-  {latest && <p class="japanese-new">最新一課</p>}
+<article class:list={["study-card", { "study-card--latest": latest }]} data-lesson-card data-search={[date, `Day ${day}`, lessonTitle(entry), level, sentence, kana, translation, ...grammar].join(" ").toLowerCase()}>
+  <div class="study-card-meta"><span class="study-day">Day {day}</span><time datetime={date}>{date}</time><span class="study-level">{level}</span></div>
+  {latest && <p class="study-new">最新一課</p>}
   <h2><a href={href}>{cardTitle}</a></h2>
-  <div class="japanese-sentence"><p lang="ja">{sentence}</p><p class="japanese-reading" lang="ja">{kana.replace(/\*\*/g, "")}</p></div>
-  <details class="japanese-translation"><summary>回想中文意思</summary><p>{translation || "請參閱完整筆記"}</p></details>
-  <ul class="japanese-tags" aria-label="文法重點">{grammar.map(item => <li lang="ja">{item}</li>)}</ul>
-  <a class="japanese-link" href={href}>開始複習</a>
+  <div class="study-sentence"><p lang="ja">{sentence}</p><p class="study-reading" lang="ja">{kana.replace(/\*\*/g, "")}</p></div>
+  <details class="study-translation"><summary>回想中文意思</summary><p>{translation || "請參閱完整筆記"}</p></details>
+  <ul class="study-tags" aria-label="文法重點">{grammar.map(item => <li lang="ja">{item}</li>)}</ul>
+  <a class="study-link" href={href}>開始複習</a>
 </article>

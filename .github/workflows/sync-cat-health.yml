@@ -22,6 +22,7 @@ jobs:
         run: |
           npm run sync:cats
           npm run sync:japanese
+          npm run sync:english
         env:
           H10SBRAIN_TOKEN: ${{ secrets.H10SBRAIN_TOKEN }}
           GH_TOKEN: ${{ secrets.H10SBRAIN_TOKEN }}
@@ -31,8 +32,8 @@ jobs:
         id: snapshot
         shell: bash
         run: |
-          git add src/data/cats.generated.json src/content/dailyJapanese
-          if git diff --cached --quiet -- src/data/cats.generated.json src/content/dailyJapanese; then
+          git add src/data/cats.generated.json src/content/dailyJapanese src/content/dailyEnglish
+          if git diff --cached --quiet -- src/data/cats.generated.json src/content/dailyJapanese src/content/dailyEnglish; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi

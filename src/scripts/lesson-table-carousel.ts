@@ -1,7 +1,7 @@
 // Enhance the Markdown tables only after a complete card version is available.
 // The original table remains available on desktop and when JavaScript is off.
 export function enhanceLessonTables() {
-  for (const table of document.querySelectorAll<HTMLTableElement>(".japanese-lesson table")) {
+  for (const table of document.querySelectorAll<HTMLTableElement>(".study-lesson table")) {
     const headers = Array.from(table.tHead?.rows[0]?.cells ?? []);
     const rows = Array.from(table.tBodies).flatMap(body => Array.from(body.rows));
     if (!headers.length || !rows.length || rows.some(row => row.cells.length !== headers.length)) continue;

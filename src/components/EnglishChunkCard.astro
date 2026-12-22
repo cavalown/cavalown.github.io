@@ -1,0 +1,15 @@
+---
+import { englishDate, englishTitle, type EnglishLesson } from "@data/english";
+interface Props { entry: EnglishLesson; base: string; latest?: boolean; }
+const { entry, base, latest = false } = Astro.props;
+const { day, duration, chunks } = entry.data;
+const date = englishDate(entry);
+const href = `${base}${date}/`;
+---
+<article class:list={["study-card", "english-chunk-card", { "study-card--latest": latest }]} data-lesson-card data-search={[date, `Day ${day}`, englishTitle(entry), ...chunks.flatMap(chunk => [chunk.phrase, chunk.meaning, chunk.example, chunk.translation])].join(" ").toLowerCase()}>
+  <div class="study-card-meta"><span class="study-day">Day {day}</span><time datetime={date}>{date}</time><span class="study-level">{duration}</span></div>
+  {latest && <p class="study-new">最新一課</p>}
+  <h2><a href={href}>{englishTitle(entry)}</a></h2>
+  {chunks.length > 0 ? <div class="english-chunk-list" aria-label="語塊回想">{chunks.map(chunk => <details class="english-chunk"><summary>{chunk.meaning}<span class="english-reveal">看英文</span></summary><div class="english-chunk-answer"><p class="english-phrase" lang="en">{chunk.phrase}</p>{chunk.example && <p class="english-example" lang="en">{chunk.example}</p>}{chunk.translation && <p class="english-example-translation">{chunk.translation}</p>}</div></details>)}</div> : <p>複習與情境整合</p>}
+  <a class="study-link" href={href}>開始複習</a>
+</article>
