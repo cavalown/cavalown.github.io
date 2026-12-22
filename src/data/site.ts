@@ -11,7 +11,6 @@ export const navItems = [
   { href: "/resume/", key: "resume" },
   { href: "/projects/", key: "projects" },
   { href: "/studio/", key: "studio" },
-  { href: "/writing/", key: "writing" },
   { href: "/cats/", key: "cats" },
   { href: "/japanese/", key: "japanese" },
   { href: "/english/", key: "english" },
