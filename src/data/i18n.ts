@@ -226,7 +226,7 @@ export const copy = {
       projects: "作品",
       studio: "工作室",
       writing: "文字",
-      cats: "貓咪",
+      cats: "貓貓",
     },
     projectActions: {
       readMore: "閱讀更多",

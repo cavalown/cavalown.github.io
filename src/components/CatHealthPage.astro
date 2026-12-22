@@ -13,18 +13,18 @@ const portrait = cat ? catPortraits[cat.id] : undefined;
 const base = withLocale("/cats/", locale);
 const visits = cats.flatMap(item => item.visits.map(visit => ({ ...visit, cat: item, index: item.visits.indexOf(visit) }))).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
 ---
-<BaseLayout locale={locale} title={cat ? `${cat.name}的健康紀錄` : "貓咪健康紀錄"} description="花花、柳丁、橘子的就醫紀錄、檢驗結果與健康追蹤。">
+<BaseLayout locale={locale} title={cat ? `${cat.name}的健康紀錄` : "貓貓"} description="花花、柳丁、橘子的就醫紀錄、檢驗結果與健康追蹤。">
   <div class="cat-health" lang="zh-Hant">
     <header class:list={["health-heading", { "health-heading--portrait": portrait }]}><div>
       <p class="eyebrow">Life with cats</p>
-      <h1>{cat ? `${cat.name}的健康紀錄` : "把每一次照護，好好記下。"}</h1>
+      <h1>{cat ? `${cat.name}的健康紀錄` : "貓貓"}</h1>
       <p class="health-intro">{cat ? "保留每次檢查的結果，也留意還需要追蹤的事。" : "花花、柳丁、橘子。從就醫與檢查開始，慢慢累積他們的健康日常。"}</p>
       <p class="health-muted">筆記同步：{syncedAt}（台北時間）· 健康狀態確認日以各筆紀錄為準</p>
       </div>
       {portrait && <img class="health-detail-portrait" src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} decoding="async" />}
     </header>
-    <nav class="health-tabs" aria-label="選擇貓咪">
-      <a href={base} aria-current={!cat ? "page" : undefined}>全部貓咪</a>
+    <nav class="health-tabs" aria-label="選擇貓貓">
+      <a href={base} aria-current={!cat ? "page" : undefined}>全部貓貓</a>
       {cats.map(item => <a class={`health-tab--${item.id}`} href={`${base}${item.id}/`} aria-current={cat?.id === item.id ? "page" : undefined}>{item.name}</a>)}
     </nav>
     {!cat ? <>
@@ -34,7 +34,7 @@ const visits = cats.flatMap(item => item.visits.map(visit => ({ ...visit, cat: i
       <p class="health-muted">疫苗與年度健檢的缺漏資料會逐步補齊。健檢報告日期可能依列印日代入；有報告不代表已確認完成年度健檢。</p>
       <section class="health-section" aria-labelledby="timeline-heading">
         <div class="health-section-heading"><div><p class="eyebrow">Medical history</p><h2 id="timeline-heading">就醫與檢查時間軸</h2></div>
-          <label>篩選貓咪 <select data-cat-filter><option value="all">全部貓咪</option>{cats.map(item => <option value={item.id}>{item.name}</option>)}</select></label>
+          <label>篩選貓貓 <select data-cat-filter><option value="all">全部貓貓</option>{cats.map(item => <option value={item.id}>{item.name}</option>)}</select></label>
         </div>
         <p class="health-muted">日期沿用來源筆記；目前報告多以列印日期代入紀錄用檢查日期，實際就診／採檢日仍待確認。</p>
         <div class="health-timeline">{visits.map(visit => <article data-visit-cat={visit.cat.id}><time>{visit.date ?? "日期待確認"}</time><div><span class="health-badge">{visit.cat.name}</span><h3><a href={`${base}${visit.cat.id}/#visit-${visit.index}`}>{visit.title}</a></h3><p>{textOnly(field(visit.markdown, "紀錄用檢查日期"))}</p></div><a href={`${base}${visit.cat.id}/#visit-${visit.index}`}>查看紀錄</a></article>)}</div>
@@ -46,7 +46,7 @@ const visits = cats.flatMap(item => item.visits.map(visit => ({ ...visit, cat: i
       <section id="visits" class="health-section"><h2>歷次就醫與檢查</h2>{cat.visits.length === 0 && <p>尚未有就醫紀錄。</p>}{cat.visits.map((visit, i) => <details class="health-visit" id={`visit-${i}`} open={i === 0}><summary><span>{visit.date ?? "日期待確認"}</span> {visit.title}</summary><div class="health-visit-body"><a href={sourceHref(visit.path)} target="_blank" rel="noopener noreferrer">來源筆記</a><HealthNote markdown={visit.markdown} base={base} /></div></details>)}</section>
       <section id="labs" class="health-section"><h2>檢驗結果與觀測</h2><HealthChart cat={cat} /><details class="health-visit"><summary>完整檢驗表與來源說明</summary><div class="health-visit-body"><a href={sourceHref(cat.trend.path)} target="_blank" rel="noopener noreferrer">來源筆記</a><HealthNote markdown={cat.trend.markdown} base={base} /></div></details></section>
     </>}
-    <section id="daily" class="health-section" aria-labelledby="daily-heading"><p class="eyebrow">Everyday care</p><h2 id="daily-heading">日常照護，慢慢補齊。</h2><p class="health-muted">之後把吃飯、喝水和如廁紀錄，與就醫時間放在一起看。</p><div class="health-devices">{[{ title: "飲食紀錄", device: "餵食機", detail: "餵食時間、供應量、實吃量（設備支援時）" }, { title: "飲水紀錄", device: "飲水機", detail: "飲水時間、飲水量與設備紀錄" }, { title: "如廁紀錄", device: "貓砂機", detail: "使用時間、次數與量測體重（設備支援時）" }].map(item => <article><span class="health-badge">尚未串接 · 無資料</span><h3>{item.title}</h3><p>{item.detail}</p><span class="health-muted">{item.device}</span></article>)}</div><p class="health-muted">共用設備的紀錄若無法辨識貓咪，會保留為家庭共用資料；供應量和實際攝取量會分開記錄。</p></section>
+    <section id="daily" class="health-section" aria-labelledby="daily-heading"><p class="eyebrow">Everyday care</p><h2 id="daily-heading">日常照護，慢慢補齊。</h2><p class="health-muted">之後把吃飯、喝水和如廁紀錄，與就醫時間放在一起看。</p><div class="health-devices">{[{ title: "飲食紀錄", device: "餵食機", detail: "餵食時間、供應量、實吃量（設備支援時）" }, { title: "飲水紀錄", device: "飲水機", detail: "飲水時間、飲水量與設備紀錄" }, { title: "如廁紀錄", device: "貓砂機", detail: "使用時間、次數與量測體重（設備支援時）" }].map(item => <article><span class="health-badge">尚未串接 · 無資料</span><h3>{item.title}</h3><p>{item.detail}</p><span class="health-muted">{item.device}</span></article>)}</div><p class="health-muted">共用設備的紀錄若無法辨識貓貓，會保留為家庭共用資料；供應量和實際攝取量會分開記錄。</p></section>
   </div>
 </BaseLayout>
 <script>
