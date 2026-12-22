@@ -1,0 +1,50 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getJapaneseLessons, lessonDate, lessonTitle, type JapaneseLesson } from "@data/japanese";
+import { type Locale, withLocale } from "@data/i18n";
+import JapaneseLessonCard from "./JapaneseLessonCard.astro";
+import { render } from "astro:content";
+import "@styles/japanese.scss";
+interface Props { locale: Locale; entry?: JapaneseLesson; }
+const { locale, entry } = Astro.props;
+const base = withLocale("/japanese/", locale);
+const lessons = await getJapaneseLessons();
+const rendered = entry ? await render(entry) : undefined;
+const Content = rendered?.Content;
+const position = entry ? lessons.findIndex(lesson => lesson.id === entry.id) : -1;
+const older = position >= 0 ? lessons[position + 1] : undefined;
+const newer = position > 0 ? lessons[position - 1] : undefined;
+---
+<BaseLayout locale={locale} title={entry ? entry.data.title : "每日日文"} description="每天一課日語練習，累積例句、文法、單字和複習。">
+  <div class="japanese-study" lang="zh-Hant">
+    {!entry ? <>
+      <header class="japanese-heading"><p class="eyebrow" lang="ja">毎日の日本語</p><h1>每日日文</h1><p>一天一句，慢慢把日語變成生活的一部分。</p><div class="japanese-course"><span>{lessons.length} 天筆記</span><span>{lessons[0]?.data.stage ?? "每日學習"}</span></div></header>
+      <div class="japanese-toolbar"><h2>每日學習卡</h2><label for="lesson-search">尋找課程<input id="lesson-search" type="search" placeholder="文法、單字、日期或 Day" /></label></div>
+      <section class="japanese-grid" aria-label="每日課程，最新在前">{lessons.map((lesson, i) => <JapaneseLessonCard entry={lesson} base={base} latest={i === 0} />)}</section>
+      <p id="lesson-no-results" hidden>找不到符合的課程，試試其他關鍵字。</p>
+      <p class="japanese-count" id="lesson-count" aria-live="polite">共 {lessons.length} 天</p>
+    </> : <>
+      <a class="article__back" href={base}>返回每日日文</a>
+      <header class="japanese-heading japanese-lesson-heading"><div class="japanese-card-meta"><span class="japanese-day">Day {entry.data.day}</span><time datetime={lessonDate(entry)}>{lessonDate(entry)}</time><span class="japanese-level">{entry.data.level}</span></div><h1>{lessonTitle(entry)}</h1><ul class="japanese-tags">{entry.data.grammar.map(item => <li lang="ja">{item}</li>)}</ul></header>
+      <article class="japanese-lesson article__body">{Content && <Content />}</article>
+      <nav class="japanese-lesson-nav" aria-label="其他課程"><div>{older && <a href={`${base}${lessonDate(older)}/`}>前一課 · Day {older.data.day}<br /><strong>{lessonTitle(older)}</strong></a>}</div><div>{newer && <a href={`${base}${lessonDate(newer)}/`}>下一課 · Day {newer.data.day}<br /><strong>{lessonTitle(newer)}</strong></a>}</div></nav>
+      <a class="article__back" href={base}>返回所有課程</a>
+    </>}
+  </div>
+</BaseLayout>
+<script>
+  const search = document.querySelector<HTMLInputElement>("#lesson-search");
+  if (search) {
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-lesson-card]"));
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      for (const card of cards) {
+        card.hidden = !card.dataset.search?.includes(query);
+        if (!card.hidden) visible++;
+      }
+      document.querySelector("#lesson-count")!.textContent = `共 ${visible} 天`;
+      (document.querySelector("#lesson-no-results") as HTMLElement).hidden = visible > 0;
+    });
+  }
+</script>

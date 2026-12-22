@@ -33,7 +33,7 @@ npm run build
 1. 在網站 repo 的 Actions secrets 加入 `H10SBRAIN_TOKEN`，僅授予 H10sBrain 的 Contents: read；私人 repo 不能只用網站自己的 GITHUB_TOKEN 讀取。
 2. 允許 Actions 寫入網站 repo；若預設分支保護禁止 bot 推送，需依 repo 政策改成 PR 流程。
 3. Cloudflare Pages 啟用此網站 repo 的 Git 自動部署；或將此專案的 Deploy Hook URL 存為 `CLOUDFLARE_DEPLOY_HOOK` secret。Hook 不會寫進前端。
-4. 在 Actions 手動執行一次「Sync cat health notes」確認完整流程。
+4. 在 Actions 手動執行一次「Sync H10sBrain website notes」確認完整流程。
 
 workflow 約每 30 分鐘檢查一次（GitHub 排程可能延遲）；內容有變才提交快照並觸發部署。新增就醫 MD 會自動加入，同一隻貓的摘要與檢驗趨勢仍依 H10sBrain 原工作流程更新。部署完成後網站才會顯示新資料，瀏覽中的頁面需要重新整理。本次未設定遠端 secrets 或發布網站。
 

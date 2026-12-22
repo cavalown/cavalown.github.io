@@ -14,7 +14,8 @@
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "format": "prettier --check .",
     "sync:cats": "node scripts/sync-cats.mjs",
-    "test:cats": "node --test scripts/cat-records.test.mjs"
+    "test:cats": "node --test scripts/cat-records.test.mjs",
+    "sync:japanese": "node scripts/sync-japanese.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

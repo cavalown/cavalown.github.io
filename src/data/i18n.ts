@@ -36,6 +36,7 @@ export const copy = {
       studio: "Studio",
       writing: "Writing",
       cats: "Cats",
+      japanese: "Daily Japanese",
     },
     projectActions: {
       readMore: "Read more",
@@ -227,6 +228,7 @@ export const copy = {
       studio: "工作室",
       writing: "文字",
       cats: "貓貓",
+      japanese: "每日日文",
     },
     projectActions: {
       readMore: "閱讀更多",

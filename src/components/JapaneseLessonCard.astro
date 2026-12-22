@@ -1,0 +1,22 @@
+---
+import { lessonDate, lessonTitle, type JapaneseLesson } from "@data/japanese";
+interface Props { entry: JapaneseLesson; base: string; latest?: boolean; }
+const { entry, base, latest = false } = Astro.props;
+const { day, level, grammar, sentence, kana, translation } = entry.data;
+const date = lessonDate(entry);
+const href = `${base}${date}/`;
+const fullTitle = lessonTitle(entry);
+// Most source titles start with the example's Chinese meaning. Keep the topic
+// visible while the learner recalls the translation.
+const [lead, topic] = fullTitle.split("：", 2);
+const cardTitle = topic ? (topic.endsWith("？") ? lead : topic) : fullTitle.replace(/^.+？(?=.+)/, "");
+---
+<article class:list={["japanese-card", { "japanese-card--latest": latest }]} data-lesson-card data-search={[date, `Day ${day}`, lessonTitle(entry), level, sentence, kana, translation, ...grammar].join(" ").toLowerCase()}>
+  <div class="japanese-card-meta"><span class="japanese-day">Day {day}</span><time datetime={date}>{date}</time><span class="japanese-level">{level}</span></div>
+  {latest && <p class="japanese-new">最新一課</p>}
+  <h2><a href={href}>{cardTitle}</a></h2>
+  <div class="japanese-sentence"><p lang="ja">{sentence}</p><p class="japanese-reading" lang="ja">{kana.replace(/\*\*/g, "")}</p></div>
+  <details class="japanese-translation"><summary>回想中文意思</summary><p>{translation || "請參閱完整筆記"}</p></details>
+  <ul class="japanese-tags" aria-label="文法重點">{grammar.map(item => <li lang="ja">{item}</li>)}</ul>
+  <a class="japanese-link" href={href}>開始複習</a>
+</article>

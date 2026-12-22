@@ -13,6 +13,7 @@ export const navItems = [
   { href: "/studio/", key: "studio" },
   { href: "/writing/", key: "writing" },
   { href: "/cats/", key: "cats" },
+  { href: "/japanese/", key: "japanese" },
 ] as const;
 
 export const socialLinks = [

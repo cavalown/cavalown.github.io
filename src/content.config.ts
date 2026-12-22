@@ -40,7 +40,24 @@ const writing = defineCollection({
   }),
 });
 
+const dailyJapanese = defineCollection({
+  type: "content",
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    day: z.number().int().positive(),
+    level: z.string(),
+    stage: z.string(),
+    grammar: z.array(z.string()),
+    sentence: z.string(),
+    kana: z.string(),
+    translation: z.string(),
+    sourcePath: z.string(),
+  }),
+});
+
 export const collections = {
+  dailyJapanese,
   projects,
   studio,
   writing,

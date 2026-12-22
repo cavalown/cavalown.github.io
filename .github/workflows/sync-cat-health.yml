@@ -1,4 +1,4 @@
-name: Sync cat health notes
+name: Sync H10sBrain website notes
 on:
   workflow_dispatch:
   schedule:
@@ -18,8 +18,10 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - name: Read health notes only
-        run: npm run sync:cats
+      - name: Read selected notes
+        run: |
+          npm run sync:cats
+          npm run sync:japanese
         env:
           H10SBRAIN_TOKEN: ${{ secrets.H10SBRAIN_TOKEN }}
           GH_TOKEN: ${{ secrets.H10SBRAIN_TOKEN }}
@@ -29,14 +31,14 @@ jobs:
         id: snapshot
         shell: bash
         run: |
-          if git diff --quiet -- src/data/cats.generated.json; then
+          git add src/data/cats.generated.json src/content/dailyJapanese
+          if git diff --cached --quiet -- src/data/cats.generated.json src/content/dailyJapanese; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add src/data/cats.generated.json
-          git commit -m 'Update cat health notes'
+          git commit -m 'Update H10sBrain website notes'
           git push
           echo 'changed=true' >> "$GITHUB_OUTPUT"
       - name: Trigger Cloudflare build when hook is configured
